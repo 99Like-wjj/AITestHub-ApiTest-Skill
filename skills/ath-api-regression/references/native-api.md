@@ -22,7 +22,9 @@
 
 当前原生内容使用`kind=API`、`dslVersion=ath.api-case.v1`，包括真实`scenarioId`、title、testPoint、preconditions、expected、basisRefs、variables、steps和cleanup。按需提供`dataRows`和`preparations`。用例外层归属、revisionId、rowVersion和批准状态由平台管理。
 
-每个HTTP步骤包含：stepId、name、method、url、query、headers、body、extractors、assertions；purposeRef/authProfileRef及preScript/postScript/timeoutMs按当前Schema使用。method为GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS。body为none/json/text/form，其中form是URL编码表单，不是multipart文件上传。
+每个HTTP步骤包含：stepId、name、method、url、query、headers、body、extractors、assertions；purposeRef/authProfileRef及preScript/postScript/timeoutMs按当前Schema使用。method为GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS。body 支持 none、json、text、form 和 multipart。form 使用 URL 编码，文件表单使用 multipart。任意二进制原始请求体仍未开放。
+
+当实际工具 Schema 提供 multipart 时，使用 `{format:"multipart", parts:[…]}`。文本项使用 `{kind:"text",name,value}`，值可引用平台变量。文件项使用 `{kind:"file",name,fileResourceId}`，引用当前项目已登记并验证、可读取的稳定文件 UUID。文件 ID 不插值，不使用本机路径、远程 URL、Base64 或正文充当原件。按当前 Schema 和服务上限维护字段，本版最多 20 项，每个文件 2 MiB，完整编码请求 4 MiB。Worker 生成 Content-Type 和 boundary，multipart 步骤不要自行设置 Content-Type。
 
 模板上下文常用`{{env.baseUrls.服务名}}`、`{{env.变量}}`、`{{case.变量}}`和`{{extract.变量}}`。认证交给purposeRef/authProfileRef和平台绑定；不能将实际Token复制进headers或variables。
 
