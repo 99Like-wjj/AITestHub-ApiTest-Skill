@@ -25,4 +25,4 @@
 
 本例只覆盖已知订单的只读查询，不生成不存在订单等未给预期的分支。前提为所选测试环境已有上述合成订单。请求不创建数据，无清理动作。
 
-对应`synthetic-api-content.json`是单条原生API case content。scenarioId采用合法合成UUID展示字段类型；在真实平台创建用例时必须使用实际场景回执ID。该JSON本身不是工具完整请求，也不表示已保存、已审或已执行。
+对应的 `synthetic-api-content.json` 是独立单接口用例正文。scenarioId 为 null，flow 引用正文中的请求步骤。部署时由项目环境配置提供服务地址。保存、诊断及资格以平台独立回执为准。

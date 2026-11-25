@@ -1,10 +1,10 @@
 {
   "kind": "API",
-  "scenarioId": "11111111-1111-4111-8111-111111111111",
+  "scenarioId": null,
   "title": "查询已存在合成订单并核对业务状态",
   "testPoint": "查询已知订单时返回本次请求对应的订单及已确认状态",
   "preconditions": [
-    "用户已选择明确的平台项目、API场景和测试环境",
+    "用户已选择明确的平台项目和测试环境",
     "所选环境具有orders服务地址并已存在demo-order-001订单，状态为created"
   ],
   "expected": "返回HTTP200，JSON的id等于请求orderId且state为created",
@@ -16,7 +16,7 @@
       "readability": "readable"
     }
   ],
-  "dslVersion": "ath.api-case.v1",
+  "dslVersion": "ath.api-case.v2",
   "variables": {
     "orderId": "demo-order-001"
   },
@@ -54,6 +54,9 @@
       ],
       "timeoutMs": 5000
     }
+  ],
+  "flow": [
+    { "type": "request", "nodeId": "read-order-node", "name": "读取订单", "stepId": "read-order" }
   ],
   "cleanup": { "mode": "none" }
 }

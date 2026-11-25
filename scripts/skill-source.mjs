@@ -48,7 +48,7 @@ export async function readSkillSource() {
   assert.equal(manifest.license, 'MIT');
   assert.deepEqual(manifest.compatibleContracts, [
     'ath.contracts.v1',
-    'ath.api-case.v1',
+    'ath.api-case.v2',
   ]);
   assert.deepEqual(manifest.targets, ['local', 'platform-content']);
   assert.deepEqual(manifest.sections, {
