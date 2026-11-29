@@ -48,7 +48,7 @@ cleanup为none，或always/onSuccess加明确steps。HTTP清理引用真实requi
 
 目录工具的写入以 `{op,projectId,input}` 包装。用例工具创建以 `{op,projectId,commandId,content}` 提交。更新携带平台返回的 assetId、baseRevisionId 和 rowVersion。先读取实际宿主 Schema。
 
-场景关联需求时，按当前工具契约带上稳定 `requirementId` 和实际读取的 `content.requirementVersionId`。关联场景下的用例可在保存参数中带上 `basisRequirementVersionId`，记录实际生成依据。`requirementBasis.warning` 为 `REQUIREMENT_BASIS_DIFFERS_FROM_LOCKED` 时，保留已保存的资产、原依据和提醒，供评审核对。独立接口用例使用项目范围。
+场景关联需求时，按当前工具契约带上稳定 `requirementId` 和实际读取的 `content.requirementVersionId`。关联场景下的用例可在保存参数中带上 `basisRequirementVersionId`，记录实际生成依据。`requirementBasis.warning` 为 `REQUIREMENT_BASIS_DIFFERS_FROM_CURRENT` 时，保留已保存的资产、原依据和提醒，供评审核对。独立接口用例使用项目范围。
 
 需求关联场景用 `ath_assets/directory` 读取确切版本的 `kind: API` 目录。只有一个业务模块时，场景直接归该需求。已有模块时 `create-scenario` 携带该版本的 `moduleId`。首次归组或调整整个目录时，用 `directory-preview` 提交 `modules` 与每个正式场景的 `assignments`，核对后携带预览 `digest` 调用 `save-directory`。至少有两个含场景的模块。UI 与 API 归组独立，项目级独立用例的 `scenarioId` 仍为 null。
 

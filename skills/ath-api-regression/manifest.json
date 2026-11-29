@@ -1,8 +1,8 @@
 {
   "schemaVersion": "ath.skill-manifest.v1",
   "skillId": "ath-api-regression",
-  "skillVersion": "0.1.8",
-  "ruleVersion": "0.1.8",
+  "skillVersion": "0.1.9",
+  "ruleVersion": "0.1.9",
   "license": "MIT",
   "compatibleContracts": ["ath.contracts.v1", "ath.api-case.v2"],
   "targets": ["local", "platform-content"],

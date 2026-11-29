@@ -3,7 +3,7 @@ name: ath-api-regression
 description: 根据 AITestHub 接口定义和已读资料，维护项目接口目录并生成、修订独立单接口用例或场景用例。按明确要求调用平台诊断、读取结果与维护回归资格。
 license: MIT
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 # AITestHub 接口测试
