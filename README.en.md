@@ -6,8 +6,6 @@
 
 [Quick start](#quick-start) · [Hosts and boundaries](#hosts) · [Source checks and maintenance](#maintenance)
 
-<a id="quick-start"></a>
-
 ## Quick start
 
 1. **Choose the asset scope: ** Name the project, API catalog, and target scenario. Read authorized endpoint revisions or supplied documentation. Single-endpoint cases can stand alone, while multi-request flows belong to project scenarios.
