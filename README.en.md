@@ -1,38 +1,41 @@
-# AITestHub API Test Skill
+# AITestHub API Regression Skill
 
-**Turn API definitions and scenarios into platform-native regression assets, with debugging, execution, and reporting in AITestHub.**
+[简体中文](README.md) · [AITestHub](https://github.com/99Like-wjj/AITestHub/blob/main/README.en.md) · [Skill instructions](skills/ath-api-regression/SKILL.md)
 
-`ath-api-regression` · [AITestHub](https://github.com/99Like-wjj/AITestHub) · [简体中文](README.md) · [Skill entry point](skills/ath-api-regression/SKILL.md)
+`ath-api-regression` turns project endpoint definitions and API documentation into native AITestHub cases. The AI can maintain the catalog, build request chains, extract variables, write assertions, and revise a case when an endpoint changes. A tester debugs the candidate in AITestHub and decides which revision qualifies for regression.
 
-[Quick start](#quick-start) · [Hosts and boundaries](#hosts) · [Source checks and maintenance](#maintenance)
+<a id="quick-start"></a>
 
-## Quick start
+## Start with one endpoint
 
-1. **Choose the asset scope: ** Name the project, API catalog, and target scenario. Read authorized endpoint revisions or supplied documentation. Single-endpoint cases can stand alone, while multi-request flows belong to project scenarios.
-2. **Draft or maintain native assets: ** Use `ath-api-regression` to define request chains, variable sources, assertions, and cleanup. Preserve an explicit basis for linked requirements; do not guess requests, environments, or expected outcomes.
-3. **Verify in AITestHub when requested: ** Debug in AITestHub only when explicitly requested. Verify draft persistence, actual results, and regression eligibility separately.
+The repository includes a synthetic order API specification and a matching case. The lookup takes one request, enough to show what a status-code-only check would miss. In addition to `HTTP 200`, the case checks that the returned ID matches the requested order and that its state meets the documented expectation. [Endpoint specification](skills/ath-api-regression/assets/synthetic-api.md) · [Native case JSON](skills/ath-api-regression/assets/synthetic-api-content.json)
 
-> Example prompt: Use `ath-api-regression` to draft project-level API cases from the sample API documentation. Show variables, assertions, and missing expectations. Do not send requests.
+> Use `ath-api-regression` to turn this order API specification into a standalone draft. List the inputs, request, field assertions, and any unspecified expectations. Save the draft for review.
 
-Use [Case Design](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill) to analyze requirements and coverage; use this Skill once you are working on native request chains.
+Related endpoints can share a project scenario. The separate synthetic example below looks up an order, extracts its payment ID, and uses that ID to check the payment record. A case can include multiple data rows to check in the same environment.
+
+![API regression workbench with two requests, an extracted payment ID, and controls for reusable data rows](docs/readme/en/api-regression.png)
 
 <a id="hosts"></a>
 
-## Hosts and boundaries
+## From draft to regression-qualified revision
 
-This is a standalone instruction Skill (S04), with no local HTTP/SQL runner, separate model dependency, or required companion Skill. External hosts use configured official MCP; platform AI uses versioned static guidance and platform tools.
+| Stage                          | What happens                                                                                                                                                                                                                                                                        |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Maintain the catalog and cases | The AI uses authorized endpoint revisions or documentation it has read to draft requests, variables, expected outcomes, and cleanup. Single-endpoint cases can stand alone. Multi-request business flows belong to scenarios. Linked requirements retain their revision and source. |
+| Debug the candidate            | When the user requests debugging, a platform worker sends requests in the selected environment, runs assertions, and performs configured cleanup. Inspect the request, response, extraction, and assertion trace for the step that failed.                                          |
+| Save a qualified revision      | After a full debug run in a project-approved environment passes its assertions and required cleanup, the user can request that the revision be saved for regression. A newer draft can coexist with a previously qualified revision.                                                |
+| Run manually or on a schedule  | At the start of an API plan, the platform selects the currently qualified revisions and freezes the inputs and environment for that run.                                                                                                                                            |
 
-The [source validator](scripts/skill-source.mjs) enforces a fixed distribution inventory of rules, a platform adapter, synthetic examples, manifests, and license, with no local runner. Execution is provided by AITestHub’s [API Worker](https://github.com/99Like-wjj/AITestHub/tree/main/apps/api-worker), not by installing this Skill.
-
-The [source manifest](skills/ath-api-regression/manifest.json) is at 0.1.9. That does not establish a release, host loading, or connectivity to a real target. The synthetic example explains the structure and is not a live run. An earlier example was checked with a local Docker draft create/read/revise/stale-base flow.
-
-[Synthetic API example](skills/ath-api-regression/assets/synthetic-api.md) · [Native content sample](skills/ath-api-regression/assets/synthetic-api-content.json) · [Platform adapter](skills/ath-api-regression/host-adapters/platform.md) · [Platform debugging](skills/ath-api-regression/references/platform-debug.md) · [Official MCP client documentation](https://github.com/99Like-wjj/AITestHub/blob/main/tooling/local-client/README.md)
+External AI uses the host's official MCP connection. The built-in AI uses versioned rules shipped with the platform and its business tools. The platform worker executes requests, scripts, and cleanup. Missing expectations stay open in the draft. To design business coverage from a requirement, start with the Case Design Skill. [Platform adapter](skills/ath-api-regression/host-adapters/platform.md) · [Debugging and qualification](skills/ath-api-regression/references/platform-debug.md) · [Case design](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill/blob/main/README.en.md) · [API worker](https://github.com/99Like-wjj/AITestHub/tree/main/apps/api-worker) · [Official MCP client](https://github.com/99Like-wjj/AITestHub/blob/main/tooling/local-client/README.md)
 
 <a id="maintenance"></a>
 
-## Source checks and maintenance
+## Rules, versions, and source checks
 
-Use the tool versions pinned in [package.json](package.json) and the committed lockfile. These commands maintain the source; they do not install the Skill into a host.
+This standalone Skill distributes instructions, a platform adapter, and synthetic examples. The source manifest is at `0.1.9`. The installed package or the platform's static export determines the host's version. An earlier local Docker check covered creating, reading, and revising a synthetic draft, including rejection of a stale base revision. The screenshot above uses a local build, simulated data, and labels translated for this guide. [Source manifest](skills/ath-api-regression/manifest.json) · [Distribution validator](scripts/skill-source.mjs)
+
+Use the Node.js and pnpm versions pinned in [package.json](package.json) and Python 3 with standard-library ZIP support.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -41,10 +44,4 @@ pnpm build
 pnpm package:check
 ```
 
-Maintenance commands require Node, pnpm, and Python 3 standard-library ZIP support. They are not executed by the installed Skill. The archive includes the rules, platform adapter, versioned manifest, exact file inventory, and MIT notice. Existing archives are not overwritten with different bytes; the frozen 0.1.0 archive remains separate. Normal platform builds use a reviewed static export, not this checkout at runtime.
-
-Before making changes, read [AGENTS.md](AGENTS.md), the [contribution guide](CONTRIBUTING.md), [development standards](docs/development/README.md), and the [review checklist](docs/development/review-checklist.md). Source checks do not verify live host integration, permissions, or business acceptance.
-
-Keep real project material, credentials, execution evidence, and private tests out of public source.
-
-[MIT](LICENSE)
+The archive contains the rules, adapter, version and file manifests, and MIT notice. Existing archives retain their original bytes, including the frozen `0.1.0` archive. Keep actual project materials, secrets, and run evidence outside the repository. [Agent instructions](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Development standards](docs/development/README.md) · [Review checklist](docs/development/review-checklist.md) · [MIT license](LICENSE)

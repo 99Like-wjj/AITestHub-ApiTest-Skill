@@ -1,40 +1,41 @@
-# AITestHub API 测试 Skill
+# AITestHub API 回归 Skill
 
-**把接口定义和场景整理成平台原生的 API 回归资产，由 AITestHub 负责调试、执行和报告。**
+[English](README.en.md) · [AITestHub 平台](https://github.com/99Like-wjj/AITestHub) · [Skill 使用入口](skills/ath-api-regression/SKILL.md)
 
-`ath-api-regression` · [AITestHub](https://github.com/99Like-wjj/AITestHub) · [English](README.en.md) · [Skill 使用入口](skills/ath-api-regression/SKILL.md)
-
-[快速上手](#quick-start) · [宿主与使用边界](#hosts) · [源码验证与维护](#maintenance)
+`ath-api-regression` 用项目接口定义和已读的接口文档编写平台原生用例。AI 可以整理接口目录、生成请求链、提取变量、写断言，并在接口变更时修订原用例。测试人员在平台上调试候选版本，决定哪一版进入回归计划。
 
 <a id="quick-start"></a>
 
-## 快速上手
+## 从一份接口说明开始
 
-1. **选定资产范围**：指定目标项目、接口目录和目标场景，读取授权接口修订或已提供的接口文档。单接口用例可独立维护，多请求流程归属项目场景。
-2. **生成或维护原生资产**：用 `ath-api-regression` 整理请求链、变量来源、断言和清理依据。关联需求时保留明确的依据；没有资料时不猜请求、环境或预期。
-3. **按需在平台验证**：明确要求调试后才从 AITestHub 执行，并分别核对草稿保存、实际结果和回归资格。
+仓库自带一份合成订单接口说明和对应的可读用例。订单详情查询只有一个请求，已经足够说明为什么只检查 `HTTP 200` 会漏掉业务错误。还要核对返回的编号属于本次查询，状态符合文档约定。[接口说明](skills/ath-api-regression/assets/synthetic-api.md) · [原生用例 JSON](skills/ath-api-regression/assets/synthetic-api-content.json)
 
-> 可以这样对 AI 说：用 `ath-api-regression` 把示例接口说明整理成项目级接口测试草稿，列出变量、断言和缺少的预期，不发请求。
+> 用 `ath-api-regression` 把这份订单接口说明整理为独立用例草稿。列出输入、请求、字段断言和没写明的预期，这一轮只保存草稿。
 
-如果还在分析需求和覆盖范围，先使用 [Case Design](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill)；准备维护原生请求链时再用本 Skill。
+已有多个相关接口时，可以建一个项目场景。下图是另一个合成例子。第一步查订单并提取支付编号，第二步引用该编号查询支付记录。用例可选配多组数据行，在同一环境逐行检查。
+
+![接口回归工作台展示两个请求步骤、提取的支付编号和可复用的数据行入口](docs/readme/api-regression.png)
 
 <a id="hosts"></a>
 
-## 宿主与使用边界
+## 从草稿到可回归修订
 
-这是独立指令 Skill（S04），无本地 HTTP / SQL 执行器、独立模型依赖或强制配套 Skill。外部宿主走已配置的官方 MCP；平台 AI 使用同版静态指引与平台工具。
+| 阶段           | 实际发生的事                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 维护目录和用例 | AI 从授权的接口修订或已读取文档起草请求、变量、预期和清理方式。单接口用例可独立维护，多请求业务流程归入场景。关联需求时记录具体版本和依据。 |
+| 调试候选内容   | 用户明确要求调试后，平台 Worker 在所选环境发送请求、运行断言并处理配置的清理。按步骤读取请求、响应、提取和断言轨迹，查出失败来自哪一项。    |
+| 保存回归资格   | 在项目认可的环境完成完整调试，实际断言和所需清理通过后，可按用户要求保存该用例修订的回归资格。新草稿可与原有合格修订并存。                  |
+| 手动或定时运行 | 平台启动 API 计划时读取当时有资格的修订，并冻结本轮输入、环境与执行记录。                                                                   |
 
-[维护脚本](scripts/skill-source.mjs)校验固定分发清单：规则、平台适配、合成样例、清单与许可，不包含本地执行代码。平台运行能力来自 AITestHub 的 [API Worker](https://github.com/99Like-wjj/AITestHub/tree/main/apps/api-worker)，不是安装此 Skill 自动获得的能力。
-
-[源码清单](skills/ath-api-regression/manifest.json)中的版本是 0.1.9；源码版本不代表发布、宿主加载或真实目标联通。合成样例用于理解结构，不是实际运行结果。早期示例曾在本地 Docker 核对草稿创建、读取、修订和旧基准拒绝。
-
-[合成接口说明](skills/ath-api-regression/assets/synthetic-api.md) · [原生内容样例](skills/ath-api-regression/assets/synthetic-api-content.json) · [平台适配](skills/ath-api-regression/host-adapters/platform.md) · [平台调试](skills/ath-api-regression/references/platform-debug.md) · [官方 MCP 客户端文档](https://github.com/99Like-wjj/AITestHub/blob/main/tooling/local-client/README.md)
+外部 AI 使用宿主已配置的官方 MCP，平台 AI 使用随平台发布的版本化规则和业务工具。请求、脚本和清理在平台 Worker 上执行。资料缺失时，在草稿中记下缺口。需要从需求设计业务覆盖时，可先使用用例设计 Skill。[平台适配](skills/ath-api-regression/host-adapters/platform.md) · [平台调试与资格条件](skills/ath-api-regression/references/platform-debug.md) · [用例设计](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill) · [API Worker](https://github.com/99Like-wjj/AITestHub/tree/main/apps/api-worker) · [官方 MCP 客户端](https://github.com/99Like-wjj/AITestHub/blob/main/tooling/local-client/README.md)
 
 <a id="maintenance"></a>
 
-## 源码验证与维护
+## 规则、版本和源码验证
 
-使用 [package.json](package.json) 锁定的工具版本和仓库锁文件。下面是源码维护命令，不是宿主安装命令。
+这个 Skill 独立分发指令、平台适配和合成样例。当前源码清单的版本为 `0.1.9`，宿主实际采用的版本由安装包或平台静态导出决定。早期合成样例的本地 Docker 验证覆盖草稿创建、读取、修订与旧基准拒绝。本页截图来自本地构建的界面，使用模拟数据。[源码清单](skills/ath-api-regression/manifest.json) · [分发清单校验](scripts/skill-source.mjs)
+
+用 [package.json](package.json) 锁定的 Node.js、pnpm 和带标准库 ZIP 支持的 Python 3 运行维护命令。
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -43,10 +44,4 @@ pnpm build
 pnpm package:check
 ```
 
-维护命令需要 Node、pnpm 与 Python 3 标准库 ZIP 支持；它们不属于安装后 Skill 的执行能力。归档包括规则、平台适配、版本清单、精确文件清单及 MIT 通知。字节不同不覆盖已有归档，冻结的 0.1.0 归档独立保留。平台常规构建使用经审核的静态导出，运行时不读取本地仓库。
-
-修改前请阅读 [AGENTS.md](AGENTS.md)、[贡献指南](CONTRIBUTING.md)、[开发规范](docs/development/README.md)和 [审查清单](docs/development/review-checklist.md)。源码检查不代替真实宿主、权限或业务验收。
-
-真实资料、凭据、运行证据和私有测试不进入公开源码。
-
-[MIT](LICENSE)
+归档包含规则、适配、版本与文件清单和 MIT 声明。已有归档的字节受到保护，冻结的 `0.1.0` 归档独立保留。真实资料、配置秘密和运行证据保存在仓库外。[协作约定](AGENTS.md) · [贡献指南](CONTRIBUTING.md) · [开发规范](docs/development/README.md) · [审查清单](docs/development/review-checklist.md) · [MIT 许可](LICENSE)
