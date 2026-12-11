@@ -7,6 +7,7 @@ for (const script of [
   'skill-source.mjs',
   'validate-skill.mjs',
   'package-skill.mjs',
+  'check-release.mjs',
 ])
   execFileSync(
     process.execPath,

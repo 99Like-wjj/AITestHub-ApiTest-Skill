@@ -14,7 +14,8 @@
     "quality:check": "pnpm format:check && node scripts/validate-skill.mjs",
     "skill:validate": "node scripts/validate-skill.mjs",
     "build": "node scripts/package-skill.mjs",
-    "package:check": "node scripts/package-skill.mjs --check"
+    "package:check": "node scripts/package-skill.mjs --check",
+    "release:check": "node scripts/check-release.mjs"
   },
   "devDependencies": {
     "prettier": "3.10.0"
