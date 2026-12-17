@@ -2,7 +2,11 @@
 
 [English](README.en.md) · [AITestHub 平台](https://github.com/99Like-wjj/AITestHub) · [Skill 使用入口](skills/ath-api-regression/SKILL.md)
 
-`ath-api-regression` 用项目接口定义和已读的接口文档编写平台原生用例。AI 可以整理接口目录、生成请求链、提取变量、写断言，并在接口变更时修订原用例。测试人员在平台上调试候选版本，决定哪一版进入回归计划。
+**[下载 ath-api-regression 0.1.9 正式版](https://github.com/99Like-wjj/AITestHub-ApiTest-Skill/releases/download/v0.1.9/ath-api-regression-0.1.9.zip)** · [校验文件](https://github.com/99Like-wjj/AITestHub-ApiTest-Skill/releases/tag/v0.1.9)
+
+将 ZIP 解压到宿主的 Skill 目录，保留完整的 `ath-api-regression` 文件夹，重新打开会话。用平台接口目录编写请求、提取值和断言，调试及回归由平台执行。
+
+`ath-api-regression` 用项目接口定义和已读的接口文档编写平台原生用例。AI 可以整理接口目录、生成请求链、提取变量、写断言，并在接口变更时修订原用例。测试人员在平台上调试用例修订，决定哪一版进入回归计划。
 
 <a id="quick-start"></a>
 
@@ -14,7 +18,9 @@
 
 已有多个相关接口时，可以建一个项目场景。下图是另一个合成例子。第一步查订单并提取支付编号，第二步引用该编号查询支付记录。用例可选配多组数据行，在同一环境逐行检查。
 
-![接口回归工作台展示两个请求步骤、提取的支付编号和可复用的数据行入口](docs/readme/api-regression.png)
+下图由 Ego 在 AITestHub 0.1.19 实际页面截取，使用公开演示数据。
+
+![接口用例构建中的请求步骤和断言](docs/readme/api-regression.png)
 
 <a id="hosts"></a>
 
@@ -33,7 +39,7 @@
 
 ## 规则、版本和源码验证
 
-这个 Skill 独立分发指令、平台适配和合成样例。当前源码清单的版本为 `0.1.9`，宿主实际采用的版本由安装包或平台静态导出决定。早期合成样例的本地 Docker 验证覆盖草稿创建、读取、修订与旧基准拒绝。本页截图来自本地构建的界面，使用模拟数据。[源码清单](skills/ath-api-regression/manifest.json) · [分发清单校验](scripts/skill-source.mjs)
+这个 Skill 独立分发指令、平台适配和合成样例。正式发行版本为 `0.1.9`，宿主实际采用的版本由安装包或平台静态导出决定。早期合成样例的本地 Docker 验证覆盖草稿创建、读取、修订与旧基准拒绝。[源码清单](skills/ath-api-regression/manifest.json) · [分发清单校验](scripts/skill-source.mjs)
 
 用 [package.json](package.json) 锁定的 Node.js、pnpm 和带标准库 ZIP 支持的 Python 3 运行维护命令。
 

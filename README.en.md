@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [AITestHub](https://github.com/99Like-wjj/AITestHub/blob/main/README.en.md) · [Skill instructions](skills/ath-api-regression/SKILL.md)
 
+**[Download ath-api-regression 0.1.9](https://github.com/99Like-wjj/AITestHub-ApiTest-Skill/releases/download/v0.1.9/ath-api-regression-0.1.9.zip)** · [Checksums](https://github.com/99Like-wjj/AITestHub-ApiTest-Skill/releases/tag/v0.1.9)
+
+Extract the ZIP into your host’s skills directory. Keep the entire `ath-api-regression` folder, then start a new session. Use the API catalog to author requests, extract values and write assertions. AITestHub runs diagnostics and regressions.
+
 `ath-api-regression` turns project endpoint definitions and API documentation into native AITestHub cases. The AI can maintain the catalog, build request chains, extract variables, write assertions, and revise a case when an endpoint changes. A tester debugs the candidate in AITestHub and decides which revision qualifies for regression.
 
 <a id="quick-start"></a>
@@ -14,7 +18,9 @@ The repository includes a synthetic order API specification and a matching case.
 
 Related endpoints can share a project scenario. The separate synthetic example below looks up an order, extracts its payment ID, and uses that ID to check the payment record. A case can include multiple data rows to check in the same environment.
 
-![API regression workbench with two requests, an extracted payment ID, and controls for reusable data rows](docs/readme/en/api-regression.png)
+Captured in Ego on AITestHub 0.1.19. The interface is in Chinese and the project uses sample data.
+
+![Request steps and assertions in the API case builder](docs/readme/api-regression.png)
 
 <a id="hosts"></a>
 
@@ -33,7 +39,7 @@ External AI uses the host's official MCP connection. The built-in AI uses versio
 
 ## Rules, versions, and source checks
 
-This standalone Skill distributes instructions, a platform adapter, and synthetic examples. The source manifest is at `0.1.9`. The installed package or the platform's static export determines the host's version. An earlier local Docker check covered creating, reading, and revising a synthetic draft, including rejection of a stale base revision. The screenshot above uses a local build, simulated data, and labels translated for this guide. [Source manifest](skills/ath-api-regression/manifest.json) · [Distribution validator](scripts/skill-source.mjs)
+This standalone Skill distributes instructions, a platform adapter, and synthetic examples. The source manifest is at `0.1.9`. The installed package or the platform's static export determines the host's version. An earlier local Docker check covered creating, reading, and revising a synthetic draft, including rejection of a stale base revision. [Source manifest](skills/ath-api-regression/manifest.json) · [Distribution validator](scripts/skill-source.mjs)
 
 Use the Node.js and pnpm versions pinned in [package.json](package.json) and Python 3 with standard-library ZIP support.
 
